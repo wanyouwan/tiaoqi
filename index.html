@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#7B5CFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="跳棋">
+<title>跳棋</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><span class="brand-star" aria-hidden="true">★</span><h1>跳棋</h1></div>
+    <div class="level-pill" id="levelPill">简单</div>
+  </header>
+
+  <section class="status card" id="statusBar" aria-live="polite">
+    <span class="turn-dot" id="turnDot"></span>
+    <span id="statusText">选一个难度开始玩</span>
+  </section>
+
+  <div class="tools" id="tools">
+    <button class="btn btn-undo" id="btnUndo" type="button">悔棋</button>
+    <button class="btn btn-hint" id="btnHint" type="button">提示</button>
+    <button class="btn btn-done" id="btnDone" type="button" hidden>走完</button>
+    <button class="btn btn-restart" id="btnRestart" type="button">重新开始</button>
+  </div>
+
+  <main class="board-wrap" id="boardWrap">
+    <svg id="board" viewBox="0 0 400 460" role="img" aria-label="跳棋棋盘"></svg>
+    <div class="celebrate hidden" id="celebrate" aria-live="polite">
+      <div class="confetti" id="confetti"></div>
+      <div class="celebrate-card">
+        <div class="celebrate-emoji" id="celebrateEmoji">🎉</div>
+        <div class="celebrate-title" id="celebrateTitle">你赢了！</div>
+        <div class="celebrate-sub" id="celebrateSub">真棒，全部跳到对面啦</div>
+        <div class="celebrate-actions">
+          <button class="btn btn-play" id="btnAgain" type="button">再来一局</button>
+          <button class="btn btn-home" id="btnHome" type="button">换难度</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="home card" id="home">
+    <p class="home-title">选一个难度</p>
+    <div class="levels">
+      <button class="level level-easy" data-level="easy" type="button"><b>简单</b><span>电脑随便走走</span></button>
+      <button class="level level-normal" data-level="normal" type="button"><b>普通</b><span>电脑会挑好路</span></button>
+      <button class="level level-hard" data-level="hard" type="button"><b>困难</b><span>电脑会想好几步</span></button>
+    </div>
+    <button class="btn btn-continue hidden" id="btnContinue" type="button">接着下</button>
+    <div class="stats" id="stats"></div>
+    <p class="rules">点自己的橙色棋子，再点亮起来的格子。可以跳过棋子，连着跳，想停就点“走完”。先把对面的三角填满就赢。</p>
+  </section>
+</div>
+
+<div class="dialog hidden" id="dialog" role="dialog" aria-modal="true">
+  <div class="dialog-card">
+    <p id="dialogText">要重新开始吗？</p>
+    <div class="dialog-actions">
+      <button class="btn btn-home" id="dialogNo" type="button">不要</button>
+      <button class="btn btn-play" id="dialogYes" type="button">重新开始</button>
+    </div>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
